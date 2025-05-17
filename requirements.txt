@@ -1,0 +1,8 @@
+scapy
+pandas
+statsmodels
+numpy
+scipy
+matplotlib
+opencv-python
+# jupyterlab or notebook, ipykernel for jupyter notebook

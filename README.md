@@ -20,3 +20,17 @@ cd createTestVideo
 modify the 'video_segments' in generateRegularVideo.py to create a test action video. 
 
 python generateRegularVideo.py
+
+## Data
+
+### rawData
+raw data contains pkts collected from vpn method and wifi sniffing method
+
+### data validation
+The router we connected our devices to is encrpyted with WPA2. We use wifi ssid and pw to decode the pkts collected by wifi sniffing method. Then we compare the pkts collected between sniffing method and vpn method to verify there are not a lot of miss pkts by wifi sniffing.
+
+cd Data/dataValidation
+
+modify the settings in ComparePktsCollection.py(e.g. file path, retransmission counts...)
+
+python ComparePktsCollection.py

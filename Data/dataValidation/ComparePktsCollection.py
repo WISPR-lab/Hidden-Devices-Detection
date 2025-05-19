@@ -1,11 +1,14 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-
+# settings
 physical_retransmissions_tcp = 29
 tcp_retransmissions = 0 # pure tcp_retransmissions
 physical_retransmissions_udp = 144
 physical_retransmissions_dns = 11
+# Replace with target file paths
+file1_path = "./smoke/csvs/SmokeIP118.csv"
+file2_path = "./smoke/csvs/SmokeSniffing118.csv"
 
 def load_and_group_by_protocol(file_path):
     """Loads a CSV file and processes 'Time' column."""
@@ -146,9 +149,7 @@ def plot_protocol_comparison(comparison_df):
 
     plt.show()
 
-# Replace with actual file paths
-file1_path = "./smoke/csvs/SmokeIP118.csv"
-file2_path = "./smoke/csvs/SmokeSniffing118.csv"
+
 
 # Load and process the CSV files
 df1, file1_counts = load_and_group_by_protocol(file1_path)

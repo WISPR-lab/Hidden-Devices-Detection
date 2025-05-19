@@ -34,3 +34,11 @@ cd Data/dataValidation
 modify the settings in ComparePktsCollection.py(e.g. file path, retransmission counts...)
 
 python ComparePktsCollection.py
+
+### Split raw Sniffing packts by unique MAC address
+
+cd Data
+
+modify the settings in split_pcapng.py(e.g. pcap path, output folder name)
+
+python split_pcapng.py

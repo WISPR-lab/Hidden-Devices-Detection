@@ -1,0 +1,4 @@
+Time,Source,Destination,Length,Protocol
+504.253036,6c:70:9f:df:76:4c,33:33:ff:9c:2d:b8,180,802.11
+599.298186,6c:70:9f:df:76:4c,ff:ff:ff:ff:ff:ff,154,802.11
+1030.149996,6c:70:9f:df:76:4c,33:33:00:00:00:fb,473,802.11

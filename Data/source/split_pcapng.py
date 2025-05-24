@@ -1,70 +1,61 @@
 import os
-from scapy.all import rdpcap
-from scapy.layers.dot11 import RadioTap, Dot11
-import pandas as pd
-
-import os
-from scapy.all import rdpcap
-from scapy.layers.dot11 import RadioTap, Dot11
+from collections import defaultdict
+from scapy.layers.dot11 import Dot11
+from scapy.utils import PcapReader
 import pandas as pd
 
 def split_pcap_by_mac(pcap_path, out_dir="output_csv"):
-    # 1) read packets
-    packets = rdpcap(pcap_path)
-    print(f"Loaded {len(packets)} packets from {pcap_path!r}\n")
-
-    if not packets:
-        print("No packets found, aborting.")
+    # 1) open pcap reader (streaming)
+    reader = PcapReader(pcap_path)
+    try:
+        first_pkt = next(reader)
+    except StopIteration:
+        print("Empty pcap, aborting.")
         return
 
-    # anchor time to first packet
-    first_ts = packets[0].time
+    first_ts = first_pkt.time
 
-    # DEBUG: show first few summaries
-    print("=== Packet summaries (first 5) ===")
-    for i, pkt in enumerate(packets[:5]):
-        print(f"Pkt {i:>2}: {pkt.summary()}")
-    print("==================================\n")
+    # 2) prepare a mapping: mac → list of row‐dicts
+    per_mac = defaultdict(list)
 
-    # 2) collect all MACs seen in any Dot11.addr field
-    macs = set()
+    # handle the first packet
+    packets = [first_pkt]  # to reuse the same handling code
+    packets.extend(reader)  # continue reading the rest
+
     for pkt in packets:
-        if pkt.haslayer(RadioTap) and pkt.haslayer(Dot11):
-            dot11 = pkt[Dot11]
-            for addr in (dot11.addr1, dot11.addr2, dot11.addr3, dot11.addr4):
-                if addr:
-                    macs.add(addr)
-    print(f"Found {len(macs)} unique MAC addresses in 802.11 headers\n")
-
-    # 3) prepare output directory
-    os.makedirs(out_dir, exist_ok=True)
-
-    # 4) for each MAC, collect packets where it appears in any addr field
-    for mac in macs:
-        rows = []
-        for pkt in packets:
-            if pkt.haslayer(RadioTap) and pkt.haslayer(Dot11):
-                dot11 = pkt[Dot11]
-                addrs = (dot11.addr1, dot11.addr2, dot11.addr3, dot11.addr4)
-                if mac in addrs:
-                    # compute relative time
-                    rel_time = pkt.time - first_ts
-                    rows.append({
-                        "Time":        round(rel_time, 6),   # 6 dp like Wireshark
-                        "Source":      dot11.addr2,
-                        "Destination": dot11.addr1,
-                        "Length":      len(pkt),
-                        "Protocol":    "802.11"              # constant label
-                    })
-
-        if not rows:
+        if not pkt.haslayer(Dot11):
             continue
 
+        dot11 = pkt[Dot11]
+        # compute shared row values once
+        rel_time = round(pkt.time - first_ts, 6)
+        src = dot11.addr2
+        dst = dot11.addr1
+        length = len(pkt)
+        row = {
+            "Time":     rel_time,
+            "Source":   src,
+            "Destination": dst,
+            "Length":   length,
+            "Protocol": "802.11"
+        }
+
+        # for each non‐None address in the header, append the same row
+        for addr in {dot11.addr1, dot11.addr2, dot11.addr3, dot11.addr4} - {None}:
+            per_mac[addr].append(row)
+
+    reader.close()
+
+    # 3) write out one CSV per MAC
+    os.makedirs(out_dir, exist_ok=True)
+    for mac, rows in per_mac.items():
+        if not rows:
+            continue
         df = pd.DataFrame(rows)
         safe_mac = mac.replace(":", "").lower()
         out_path = os.path.join(out_dir, f"{safe_mac}.csv")
         df.to_csv(out_path, index=False)
-        print(f"  → {len(df)} packets for {mac} → {out_path}")
+        print(f" → {len(df)} packets for {mac} → {out_path}")
         
 if __name__ == "__main__":
     # 1) Predefined path to your pcapng file:

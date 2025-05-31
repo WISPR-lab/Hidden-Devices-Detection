@@ -1,0 +1,16 @@
+Time,Source,Destination,Length,Protocol
+0.059752,90:ca:fa:13:aa:af,ff:ff:ff:ff:ff:ff,345,802.11
+0.162177,90:ca:fa:13:aa:af,ff:ff:ff:ff:ff:ff,345,802.11
+70.250232,,90:ca:fa:13:aa:af,70,802.11
+70.253850,,90:ca:fa:13:aa:af,70,802.11
+156.015817,90:ca:fa:13:aa:af,ff:ff:ff:ff:ff:ff,345,802.11
+208.239396,90:ca:fa:13:aa:af,ff:ff:ff:ff:ff:ff,345,802.11
+208.341793,90:ca:fa:13:aa:af,ff:ff:ff:ff:ff:ff,345,802.11
+221.802899,,90:ca:fa:13:aa:af,70,802.11
+221.806623,,90:ca:fa:13:aa:af,70,802.11
+247.970823,90:ca:fa:13:aa:af,ff:ff:ff:ff:ff:ff,345,802.11
+287.701966,90:ca:fa:13:aa:af,ff:ff:ff:ff:ff:ff,345,802.11
+376.298984,90:ca:fa:13:aa:af,0a:a6:b4:a4:cc:6b,339,802.11
+391.126182,90:ca:fa:13:aa:af,ff:ff:ff:ff:ff:ff,345,802.11
+435.055917,90:ca:fa:13:aa:af,ff:ff:ff:ff:ff:ff,345,802.11
+437.206410,90:ca:fa:13:aa:af,ff:ff:ff:ff:ff:ff,345,802.11

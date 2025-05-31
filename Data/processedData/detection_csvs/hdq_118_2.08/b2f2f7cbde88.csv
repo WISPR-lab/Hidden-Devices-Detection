@@ -1,0 +1,16 @@
+Time,Source,Destination,Length,Protocol
+369.389578,b2:f2:f7:cb:de:88,ff:ff:ff:ff:ff:ff,383,802.11
+369.403066,b2:f2:f7:cb:de:88,33:33:00:00:00:fb,192,802.11
+369.940297,b2:f2:f7:cb:de:88,ff:ff:ff:ff:ff:ff,383,802.11
+370.403422,b2:f2:f7:cb:de:88,06:bd:eb:f4:2f:1c,93,802.11
+370.403429,,b2:f2:f7:cb:de:88,70,802.11
+370.403765,06:bd:eb:f4:2f:1c,b2:f2:f7:cb:de:88,93,802.11
+370.404002,06:bd:eb:f4:2f:1c,b2:f2:f7:cb:de:88,88,802.11
+371.296915,b2:f2:f7:cb:de:88,ff:ff:ff:ff:ff:ff,383,802.11
+371.485539,b2:f2:f7:cb:de:88,ff:ff:ff:ff:ff:ff,383,802.11
+371.978629,b2:f2:f7:cb:de:88,ff:ff:ff:ff:ff:ff,383,802.11
+372.083173,b2:f2:f7:cb:de:88,ff:ff:ff:ff:ff:ff,383,802.11
+372.197043,b2:f2:f7:cb:de:88,ff:ff:ff:ff:ff:ff,383,802.11
+372.423290,b2:f2:f7:cb:de:88,ff:ff:ff:ff:ff:ff,383,802.11
+372.548455,b2:f2:f7:cb:de:88,ff:ff:ff:ff:ff:ff,383,802.11
+372.649106,b2:f2:f7:cb:de:88,ff:ff:ff:ff:ff:ff,383,802.11

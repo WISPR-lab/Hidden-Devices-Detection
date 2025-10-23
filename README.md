@@ -37,8 +37,14 @@ python ComparePktsCollection.py
 
 ### Split raw Sniffing packts by unique MAC address
 
-cd Data
+cd Data/source
 
 modify the settings in split_pcapng.py(e.g. pcap path, output folder name)
 
 python split_pcapng.py
+
+### Detection and analysis algorithms
+
+cd Data/source
+
+all the algorithm and analysis methods are here

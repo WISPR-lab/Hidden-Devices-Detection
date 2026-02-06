@@ -21,7 +21,7 @@ modify the 'video_segments' in generateRegularVideo.py to create a test action v
 
 python generateRegularVideo.py
 
-## Data
+## Data Explaination and Algorithms Tryout
 
 ### rawData
 raw data contains pkts collected from vpn method and wifi sniffing method

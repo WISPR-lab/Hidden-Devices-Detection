@@ -1,103 +1,194 @@
-import cv2
+"""Create synthetic action/no-action videos used by the packet-capture experiments."""
 
-# Configuration
-action_segment_length = 8  # seconds
-no_action_segment_length = 1  # seconds
-fps = 30
+from __future__ import annotations
 
-# Load video files
-action_cap = cv2.VideoCapture('./rawVideos/8sAction.mp4')
-no_action_cap = cv2.VideoCapture('./rawVideos/1sNoAction.mp4')
+import argparse
+from pathlib import Path
 
-# Extract action frames (8-second video)
-action_frames = []
-while True:
-    ret, frame = action_cap.read()
-    if not ret:
-        break
-    action_frames.append(frame)
-action_cap.release()
+ACTION_SEGMENT = "action"
+NO_ACTION_SEGMENT = "no_action"
+DEFAULT_FPS = 30
+SCRIPT_DIR = Path(__file__).resolve().parent
+RAW_VIDEO_DIR = SCRIPT_DIR / "rawVideos"
+DEFAULT_ACTION_CLIP = RAW_VIDEO_DIR / "8sAction.mp4"
+DEFAULT_NO_ACTION_CLIP = RAW_VIDEO_DIR / "1sNoAction.mp4"
+VIDEO_PRESETS = {
+    "34s": [
+        (NO_ACTION_SEGMENT, 300),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 34),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 34),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 34),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 10),
+    ],
+    "76s": [
+        (NO_ACTION_SEGMENT, 300),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 76),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 76),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 76),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 10),
+    ],
+    "100s": [
+        (NO_ACTION_SEGMENT, 300),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 100),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 100),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 100),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 10),
+    ],
+    "118s": [
+        (NO_ACTION_SEGMENT, 300),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 118),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 118),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 118),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 10),
+    ],
+    "244s": [
+        (NO_ACTION_SEGMENT, 300),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 244),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 244),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 244),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 10),
+    ],
+    "300s": [
+        (NO_ACTION_SEGMENT, 300),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 300),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 300),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 300),
+        (ACTION_SEGMENT, 1),
+        (NO_ACTION_SEGMENT, 10),
+    ],
+}
 
-# Extract no-action frames (1-second video)
-no_action_frames = []
-while True:
-    ret, frame = no_action_cap.read()
-    if not ret:
-        break
-    no_action_frames.append(frame)
-no_action_cap.release()
 
-# Get video dimensions
-height, width, layers = action_frames[0].shape if len(action_frames) > 0 else no_action_frames[0].shape
+def build_parser() -> argparse.ArgumentParser:
+    """Create the command-line interface for test video generation."""
+    parser = argparse.ArgumentParser(
+        description="Generate a synthetic test video by alternating fixed action and no-action clips."
+    )
+    parser.add_argument(
+        "--preset",
+        choices=sorted(VIDEO_PRESETS),
+        default="244s",
+        help="Named segment schedule to render.",
+    )
+    parser.add_argument(
+        "--output",
+        help="Output video filename. Defaults to createTestVideo/Video_<preset>.mp4.",
+    )
+    parser.add_argument("--fps", type=int, default=DEFAULT_FPS, help="Frames per second for the output video.")
+    parser.add_argument("--action-clip", default=str(DEFAULT_ACTION_CLIP), help="Path to the action source clip.")
+    parser.add_argument(
+        "--no-action-clip",
+        default=str(DEFAULT_NO_ACTION_CLIP),
+        help="Path to the no-action source clip.",
+    )
+    return parser
 
-def create_composite_video(output_filename, segments):
-    fourcc = cv2.VideoWriter_fourcc(*'mp4v')
-    video_writer = cv2.VideoWriter(output_filename, fourcc, fps, (width, height))
-    
-    for segment_type, duration in segments:
-        if segment_type == 'no_action':
-            for _ in range(duration):  # Repeat 1s segment 'duration' times
-                for frame in no_action_frames:
-                    video_writer.write(frame)
-        elif segment_type == 'action':
-            for frame in action_frames:  # Use 8s action segment
-                    video_writer.write(frame)
-    
+
+def load_clip_frames(video_path: str | Path) -> list:
+    """Read every frame from a source clip so it can be replayed as a segment."""
+    cv2 = _import_cv2()
+    capture = cv2.VideoCapture(str(video_path))
+    frames = []
+
+    while True:
+        success, frame = capture.read()
+        if not success:
+            break
+        frames.append(frame)
+
+    capture.release()
+    if not frames:
+        raise ValueError(f"Could not read any frames from {video_path}")
+    return frames
+
+
+def create_composite_video(
+    output_path: str | Path,
+    segments: list[tuple[str, int]],
+    action_frames: list,
+    no_action_frames: list,
+    fps: int,
+) -> Path:
+    """Write the configured segment sequence into a single MP4 output file."""
+    cv2 = _import_cv2()
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    height, width, _ = action_frames[0].shape
+    video_writer = cv2.VideoWriter(
+        str(output_path),
+        cv2.VideoWriter_fourcc(*"mp4v"),
+        fps,
+        (width, height),
+    )
+
+    clip_map = {
+        ACTION_SEGMENT: action_frames,
+        NO_ACTION_SEGMENT: no_action_frames,
+    }
+
+    for segment_type, repeat_count in segments:
+        if segment_type not in clip_map:
+            raise ValueError(f"Unsupported segment type: {segment_type}")
+
+        for _ in range(repeat_count):
+            for frame in clip_map[segment_type]:
+                video_writer.write(frame)
+
     video_writer.release()
+    return output_path
 
-# customize your video structure to generate a video
-video1_segments = [
-    ('no_action', 300),  # 5 minutes
-    ('action', 1), ('no_action', 34),
-    ('action', 1), ('no_action', 34),
-    ('action', 1), ('no_action', 34),
-    ('action', 1), ('no_action', 10)
-]
 
-video2_segments = [
-    ('no_action', 300),  # 5 minutes
-    ('action', 1), ('no_action', 100),
-    ('action', 1), ('no_action', 100),
-    ('action', 1), ('no_action', 100),
-    ('action', 1), ('no_action', 10)
-]
+def main() -> None:
+    """Load the source clips and generate the requested preset video."""
+    args = build_parser().parse_args()
+    output_path = Path(args.output) if args.output else SCRIPT_DIR / f"Video_{args.preset}.mp4"
 
-video3_segments = [
-    ('no_action', 300),  # 5 minutes
-    ('action', 1), ('no_action', 300),
-    ('action', 1), ('no_action', 300),
-    ('action', 1), ('no_action', 300),
-    ('action', 1), ('no_action', 10)
-]
+    action_frames = load_clip_frames(args.action_clip)
+    no_action_frames = load_clip_frames(args.no_action_clip)
+    created_video = create_composite_video(
+        output_path=output_path,
+        segments=VIDEO_PRESETS[args.preset],
+        action_frames=action_frames,
+        no_action_frames=no_action_frames,
+        fps=args.fps,
+    )
+    print(f"Created test video at {created_video}")
 
-video4_segments = [
-    ('no_action', 300),  # 5 minutes
-    ('action', 1), ('no_action', 76),
-    ('action', 1), ('no_action', 76),
-    ('action', 1), ('no_action', 76),
-    ('action', 1), ('no_action', 10)
-]
 
-video5_segments = [
-    ('no_action', 300),  # 5 minutes
-    ('action', 1), ('no_action', 118),
-    ('action', 1), ('no_action', 118),
-    ('action', 1), ('no_action', 118),
-    ('action', 1), ('no_action', 10)
-]
+def _import_cv2():
+    """Import OpenCV lazily so CLI help works before dependencies are installed."""
+    try:
+        import cv2
+    except ModuleNotFoundError as exc:
+        raise ModuleNotFoundError(
+            "opencv-python is required for video generation. Install dependencies with `pip install -r requirements.txt`."
+        ) from exc
 
-video6_segments = [
-    ('no_action', 300),  # 5 minutes
-    ('action', 1), ('no_action', 244),
-    ('action', 1), ('no_action', 244),
-    ('action', 1), ('no_action', 244),
-    ('action', 1), ('no_action', 10)
-]
+    return cv2
 
-# Generate the videos
-# create_composite_video("Video1_34s.mp4", video1_segments)
-# create_composite_video("Video2_100s.mp4", video2_segments)
-# create_composite_video("Video3_300s.mp4", video3_segments)
-create_composite_video("Video_244s.mp4", video6_segments)
 
-print("Videos created successfully!")
+if __name__ == "__main__":
+    main()

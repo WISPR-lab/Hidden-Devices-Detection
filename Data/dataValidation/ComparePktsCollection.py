@@ -1,166 +1,217 @@
-import pandas as pd
+"""Compare protocol counts between VPN-decoded and Wi-Fi sniffing captures."""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
 import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 
-# settings
-physical_retransmissions_tcp = 29
-tcp_retransmissions = 0 # pure tcp_retransmissions
-physical_retransmissions_udp = 144
-physical_retransmissions_dns = 11
-# Replace with target file paths
-file1_path = "./smoke/csvs/SmokeIP118.csv"
-file2_path = "./smoke/csvs/SmokeSniffing118.csv"
+BAR_WIDTH = 0.35
+DEFAULT_TITLE = "Protocol Count Comparison Between Two Methods"
 
-def load_and_group_by_protocol(file_path):
-    """Loads a CSV file and processes 'Time' column."""
-    try:
-        df = pd.read_csv(file_path)
-    except FileNotFoundError:
-        print(f"Error: The file {file_path} does not exist.")
-        exit()
 
-    # Filter out all packets from 802.11 protocol
-    df = df[df["Protocol"] != "802.11"]
+def build_parser() -> argparse.ArgumentParser:
+    """Create the command-line interface for packet collection comparison."""
+    parser = argparse.ArgumentParser(
+        description="Compare protocol counts between a VPN-decoded CSV and a Wi-Fi sniffing CSV."
+    )
+    parser.add_argument("vpn_csv", help="Path to the VPN-based CSV export.")
+    parser.add_argument("sniffing_csv", help="Path to the Wi-Fi sniffing CSV export.")
+    parser.add_argument("--title", default=DEFAULT_TITLE, help="Chart title.")
+    parser.add_argument("--physical-tcp-retransmissions", type=int, default=29)
+    parser.add_argument("--tcp-retransmissions", type=int, default=0)
+    parser.add_argument("--physical-udp-retransmissions", type=int, default=144)
+    parser.add_argument("--physical-dns-retransmissions", type=int, default=11)
+    return parser
 
-    df['Second'] = df['Time'].round().astype(int)
-    protocol_counts = df["Protocol"].value_counts().to_dict()
-    return df, protocol_counts
 
-def compare_protocol_counts(file1_counts, file2_counts):
-    """Compares protocol occurrences between two files."""
-    all_protocols = set(file1_counts.keys()).union(set(file2_counts.keys()))
-    comparison_results = []
+def load_capture_csv(file_path: str | Path) -> pd.DataFrame:
+    """Load a capture CSV and drop raw 802.11 frames before comparison."""
+    path = Path(file_path)
+    if not path.exists():
+        raise FileNotFoundError(f"Capture CSV not found: {path}")
+
+    dataframe = pd.read_csv(path)
+    return dataframe[dataframe["Protocol"] != "802.11"].copy()
+
+
+def count_protocols(dataframe: pd.DataFrame) -> dict[str, int]:
+    """Count how many packets belong to each protocol."""
+    return dataframe["Protocol"].value_counts().to_dict()
+
+
+def compare_protocol_counts(
+    vpn_counts: dict[str, int],
+    sniffing_counts: dict[str, int],
+) -> pd.DataFrame:
+    """Build a side-by-side comparison table for all protocols present."""
+    all_protocols = sorted(set(vpn_counts) | set(sniffing_counts))
+    comparison_rows = []
 
     for protocol in all_protocols:
-        count_file1 = file1_counts.get(protocol, 0)
-        count_file2 = file2_counts.get(protocol, 0)
-        difference = abs(count_file2 - count_file1)  # Absolute difference
+        vpn_total = vpn_counts.get(protocol, 0)
+        sniffing_total = sniffing_counts.get(protocol, 0)
+        comparison_rows.append(
+            {
+                "Protocol": protocol,
+                "VPN_Count": vpn_total,
+                "Sniffing_Count": sniffing_total,
+                "Difference": abs(sniffing_total - vpn_total),
+            }
+        )
 
-        comparison_results.append({
-            "Protocol": protocol,
-            "File1_Count": count_file1,
-            "File2_Count": count_file2,
-            "Difference": difference
-        })
+    return pd.DataFrame(comparison_rows)
 
-    return pd.DataFrame(comparison_results)
 
-def preprocess_and_group_by_time(df):
-    """Groups data by protocol and timestamp (seconds)."""
-    grouped = df.groupby(["Protocol", "Second"]).size().reset_index(name="Packet_Count")
-    return grouped
-
-def plot_protocol_time_series(df1, df2, protocol):
-    """Plots a bar chart comparing packet counts over time for a specific protocol."""
-    df1_protocol = df1[df1["Protocol"] == protocol]
-    df2_protocol = df2[df2["Protocol"] == protocol]
-
-    df1_grouped = preprocess_and_group_by_time(df1_protocol)
-    df2_grouped = preprocess_and_group_by_time(df2_protocol)
-
-    merged_df = pd.merge(df1_grouped, df2_grouped, on="Second", how="outer", suffixes=("_File1", "_File2")).fillna(0)
-
-    plt.figure(figsize=(12, 6))
-    plt.bar(merged_df["Second"], merged_df["Packet_Count_File1"], width=0.4, label="File 1", align="center")
-    plt.bar(merged_df["Second"], merged_df["Packet_Count_File2"], width=0.4, label="File 2", align="edge")
-
-    plt.xlabel("Timestamp (Seconds)")
-    plt.ylabel("Packet Count")
-    plt.title(f"Time Series Packet Count Comparison for Protocol: {protocol}")
-    plt.legend()
-    plt.xticks(rotation=45)
-    plt.grid()
-
-    plt.show()
-
-def plot_protocol_comparison(comparison_df):
-    """Plots protocol counts comparison with absolute differences labeled."""
+def plot_protocol_comparison(
+    comparison_df: pd.DataFrame,
+    title: str,
+    retransmission_counts: dict[str, dict[str, int]],
+) -> None:
+    """Plot protocol totals and highlight known retransmission components."""
     fig, ax = plt.subplots(figsize=(12, 6))
-    x_labels = comparison_df["Protocol"]
-    x = range(len(x_labels))
+    x_positions = np.arange(len(comparison_df))
 
-    bars1 = ax.bar(x, comparison_df["File1_Count"], width=0.4, label="vpn", align="center")
-    bars2 = ax.bar(x, comparison_df["File2_Count"], width=0.4, label="Wifi sniffing", align="edge")
+    ax.bar(
+        x_positions - BAR_WIDTH / 2,
+        comparison_df["VPN_Count"],
+        width=BAR_WIDTH,
+        label="VPN",
+        color="#4c72b0",
+    )
 
-    # Display absolute count differences on top of bars
-    for i, (bar1, bar2) in enumerate(zip(bars1, bars2)):
-        height1 = bar1.get_height()
-        height2 = bar2.get_height()
-        abs_diff = comparison_df.iloc[i]["Difference"]
-
-        ax.text(bar1.get_x() + bar1.get_width()/2, max(height1, height2) + 2,
-                f"{abs_diff}", ha='center', fontsize=10, fontweight='bold')
-
-    text_offset = 0.2  # Shift the text slightly to the right
-    # Modify TCP column by splitting it into three layers
-    for i, protocol in enumerate(x_labels):
-        if protocol == "TCP":
-            total_tcp = comparison_df.iloc[i]["File2_Count"]
-            print("total tcp: " + str(total_tcp) )
-            remaining_tcp = total_tcp - (physical_retransmissions_tcp + tcp_retransmissions)
-
-            # Stack the different layers
-            bar_regular = ax.bar(x[i], remaining_tcp, width=0.4, color='#ff7f0e', align="edge")
-            bar_phys = ax.bar(x[i], physical_retransmissions_tcp, width=0.4, bottom=remaining_tcp, color="red", label="Physical Retransmission tcp", align="edge")
-            bar_tcp_retx = ax.bar(x[i], tcp_retransmissions, width=0.4, bottom= remaining_tcp + physical_retransmissions_tcp, color="blue", label="TCP Retransmission", align="edge")
-
-            # Display numbers on each section
-            ax.text(x[i] + text_offset, remaining_tcp + physical_retransmissions_tcp / 2, f"{physical_retransmissions_tcp}", ha='center', va='center', fontsize=6, fontweight='bold', color="white")
-            ax.text(x[i] + text_offset, remaining_tcp + physical_retransmissions_tcp + (tcp_retransmissions / 2), f"{tcp_retransmissions}", ha='center', va='center', fontsize=6, fontweight='bold', color="white")
-            # ax.text(x[i], physical_retransmissions + tcp_retransmissions + (remaining_tcp / 2), f"{remaining_tcp}", ha='center', va='center', fontsize=10, fontweight='bold', color="white")
-
-    for i, protocol in enumerate(x_labels):
-        if protocol == "UDP":
-            total_udp = comparison_df.iloc[i]["File2_Count"]
-
-            print("total udp: " + str(total_udp) )
-            remaining_udp = total_udp - physical_retransmissions_udp
-
-            # Stack the different layers
-            bar_regular_udp = ax.bar(x[i], remaining_udp, width=0.4, color='#ff7f0e', align="edge")
-            bar_phys_udp = ax.bar(x[i], physical_retransmissions_udp, width=0.4, bottom=remaining_udp, color="red", label="Physical Retransmission udp", align="edge")
-    
-
-            # Display numbers on each section
-            ax.text(x[i] + text_offset, remaining_udp + physical_retransmissions_udp / 2, f"{physical_retransmissions_udp}", ha='center', va='center', fontsize=6, fontweight='bold', color="white")
-
-        if protocol == "DNS":
-            total_dns = comparison_df.iloc[i]["File2_Count"]
-
-            print("total dns: " + str(total_dns) )
-            remaining_dns = total_dns - physical_retransmissions_dns
-
-            # Stack the different layers
-            bar_regular_dns = ax.bar(x[i], remaining_dns, width=0.4, color='#ff7f0e', align="edge")
-            bar_phys_dns = ax.bar(x[i], physical_retransmissions_dns, width=0.4, bottom=remaining_dns, color="red", label="Physical Retransmission dns", align="edge")
-    
-
-            # Display numbers on each section
-            ax.text(x[i] + text_offset, remaining_dns + physical_retransmissions_dns / 2, f"{physical_retransmissions_dns}", ha='center', va='center', fontsize=6, fontweight='bold', color="white")
+    _draw_sniffing_bars(ax, comparison_df, x_positions, retransmission_counts)
+    _annotate_differences(ax, comparison_df, x_positions)
 
     ax.set_xlabel("Protocol")
     ax.set_ylabel("Count")
-    ax.set_title("smoke118s Experiment Protocol Count Comparison Between Two Methods")
-    ax.set_xticks(x)
-    ax.set_xticklabels(x_labels, rotation=45, ha="right")
+    ax.set_title(title)
+    ax.set_xticks(x_positions)
+    ax.set_xticklabels(comparison_df["Protocol"], rotation=45, ha="right")
     ax.legend()
 
     ymin, ymax = ax.get_ylim()
-    ax.set_ylim(ymin, ymax * 1.1)
-
+    ax.set_ylim(ymin, ymax * 1.1 if ymax else 1)
+    plt.tight_layout()
     plt.show()
 
 
+def _draw_sniffing_bars(
+    ax: plt.Axes,
+    comparison_df: pd.DataFrame,
+    x_positions: np.ndarray,
+    retransmission_counts: dict[str, dict[str, int]],
+) -> None:
+    """Draw the Wi-Fi sniffing bars, optionally stacked with retransmission counts."""
+    labels_seen: set[str] = set()
 
-# Load and process the CSV files
-df1, file1_counts = load_and_group_by_protocol(file1_path)
-df2, file2_counts = load_and_group_by_protocol(file2_path)
+    for index, row in comparison_df.iterrows():
+        bar_x = x_positions[index] + BAR_WIDTH / 2
+        total = int(row["Sniffing_Count"])
+        breakdown = retransmission_counts.get(row["Protocol"], {})
 
-# Compare protocol occurrences
-comparison_df = compare_protocol_counts(file1_counts, file2_counts)
+        physical = min(breakdown.get("physical", 0), total)
+        transport = min(breakdown.get("transport", 0), max(total - physical, 0))
+        regular = max(total - physical - transport, 0)
 
-# Plot protocol counts comparison with absolute differences labeled
-plot_protocol_comparison(comparison_df)
+        ax.bar(
+            bar_x,
+            regular if breakdown else total,
+            width=BAR_WIDTH,
+            color="#ff7f0e",
+            label=_legend_label("Wi-Fi sniffing", labels_seen),
+        )
 
-# # Example: Compare a specific protocol by time (replace with actual protocol name)
-# selected_protocol = "HTTP"  # Change this to the protocol you want to compare
-# plot_protocol_time_series(df1, df2, selected_protocol)
+        if physical:
+            ax.bar(
+                bar_x,
+                physical,
+                width=BAR_WIDTH,
+                bottom=regular,
+                color="red",
+                label=_legend_label("Physical retransmission", labels_seen),
+            )
+            _annotate_stack_value(ax, bar_x, regular + physical / 2, physical)
+
+        if transport:
+            ax.bar(
+                bar_x,
+                transport,
+                width=BAR_WIDTH,
+                bottom=regular + physical,
+                color="blue",
+                label=_legend_label("TCP retransmission", labels_seen),
+            )
+            _annotate_stack_value(ax, bar_x, regular + physical + transport / 2, transport)
+
+
+def _annotate_differences(
+    ax: plt.Axes,
+    comparison_df: pd.DataFrame,
+    x_positions: np.ndarray,
+) -> None:
+    """Show the absolute count difference above each protocol group."""
+    for index, row in comparison_df.iterrows():
+        peak = max(row["VPN_Count"], row["Sniffing_Count"])
+        ax.text(
+            x_positions[index],
+            peak + 2,
+            str(int(row["Difference"])),
+            ha="center",
+            fontsize=10,
+            fontweight="bold",
+        )
+
+
+def _annotate_stack_value(ax: plt.Axes, x_position: float, y_position: float, value: int) -> None:
+    """Place a centered label inside a retransmission stack segment."""
+    ax.text(
+        x_position,
+        y_position,
+        str(value),
+        ha="center",
+        va="center",
+        fontsize=7,
+        fontweight="bold",
+        color="white",
+    )
+
+
+def _legend_label(label: str, labels_seen: set[str]) -> str:
+    """Return a legend label once so repeated stacked bars do not duplicate it."""
+    if label in labels_seen:
+        return "_nolegend_"
+    labels_seen.add(label)
+    return label
+
+
+def main() -> None:
+    """Load both CSV exports and display the protocol comparison chart."""
+    args = build_parser().parse_args()
+    retransmission_counts = {
+        "TCP": {
+            "physical": args.physical_tcp_retransmissions,
+            "transport": args.tcp_retransmissions,
+        },
+        "UDP": {"physical": args.physical_udp_retransmissions},
+        "DNS": {"physical": args.physical_dns_retransmissions},
+    }
+
+    try:
+        vpn_df = load_capture_csv(args.vpn_csv)
+        sniffing_df = load_capture_csv(args.sniffing_csv)
+    except FileNotFoundError as exc:
+        raise SystemExit(str(exc)) from exc
+
+    comparison_df = compare_protocol_counts(
+        count_protocols(vpn_df),
+        count_protocols(sniffing_df),
+    )
+    plot_protocol_comparison(comparison_df, args.title, retransmission_counts)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,50 +1,117 @@
-# camera-detection
+# Hidden Devices Detection
 
-## Description
+## Overview
+This repository contains experiments for detecting hidden or suspicious devices from network traffic. The project combines:
+
+- raw packet captures collected from different devices and scenarios
+- processed per-device CSV exports
+- exploratory notebooks for detection and streaming analysis
+- utility scripts for packet splitting, validation, and test video generation
+
+The repo is closer to a research workspace than a packaged library, so most workflows start from the scripts in `Data/source`, `Data/dataValidation`, and `createTestVideo`.
+
+## Repository Layout
+```text
+Hidden-Devices-Detection/
+|-- Data/
+|   |-- rawData/
+|   |   `-- DetectionMode/          # Raw pcapng captures grouped by device
+|   |-- processedData/
+|   |   |-- detection_csvs/         # Per-device CSV exports without frame filtering
+|   |   |-- detection_csvs_withfilter/
+|   |   `-- streaming_csvs/
+|   |-- dataValidation/
+|   |   `-- ComparePktsCollection.py
+|   `-- source/
+|       |-- split_pcapng.py
+|       |-- split_pcapng_withfilter.py
+|       |-- detectionCamDetectionAlgorithm1.ipynb
+|       |-- detectionCamDetectionAlgorithm2.ipynb
+|       `-- streamingCamDetectionAlgorithm1.ipynb
+|-- createTestVideo/
+|   |-- rawVideos/
+|   `-- generateRegularVideo.py
+|-- requirements.txt
+`-- README.md
+```
+
+## Setup
+1. Clone the repository.
+2. Create and activate a virtual environment.
+3. Install the Python dependencies:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+If you want to run the notebooks, also install either `notebook` or `jupyterlab`.
+
+## Main Workflows
+### 1. Generate a Test Video
+`createTestVideo/generateRegularVideo.py` builds a synthetic video by alternating an 8-second action clip and a 1-second no-action clip.
+
+Example:
+
+```bash
+python createTestVideo/generateRegularVideo.py --preset 118s --output createTestVideo/Video_118s.mp4
+```
+
+Available presets include `34s`, `76s`, `100s`, `118s`, `244s`, and `300s`.
+
+### 2. Split a Capture into Per-MAC CSV Files
+Use the scripts in `Data/source` to convert a `.pcap` or `.pcapng` file into one CSV per MAC address.
+
+Unfiltered export:
+- `split_pcapng.py` writes a copy of each 802.11 frame to every MAC address found in that frame header.
+
+Filtered export:
+- `split_pcapng_withfilter.py` keeps only payload-carrying 802.11 data frames and attributes each packet to the sender MAC address (`addr2`).
+
+Examples:
+
+```bash
+python Data/source/split_pcapng.py Data/rawData/DetectionMode/smoke/SmokeSniffing118.pcapng --output-folder Data/processedData/detection_csvs/smoke_118
+python Data/source/split_pcapng_withfilter.py Data/rawData/DetectionMode/smoke/SmokeSniffing118.pcapng --output-folder Data/processedData/detection_csvs_withfilter/smoke_118
+```
+
+### 3. Validate Wi-Fi Sniffing Against VPN-Decoded Traffic
+`Data/dataValidation/ComparePktsCollection.py` compares protocol counts between two CSV exports and visualizes the difference. This is useful for checking whether Wi-Fi sniffing missed a meaningful number of packets after WPA2 decoding.
+
+Example:
+
+```bash
+python Data/dataValidation/ComparePktsCollection.py path/to/VpnDecoded.csv path/to/WifiSniffing.csv --title "Smoke 118s Comparison"
+```
+
+You can also override retransmission counts:
+
+```bash
+python Data/dataValidation/ComparePktsCollection.py path/to/VpnDecoded.csv path/to/WifiSniffing.csv --physical-tcp-retransmissions 29 --tcp-retransmissions 0 --physical-udp-retransmissions 144 --physical-dns-retransmissions 11
+```
+
+### 4. Run the Analysis Notebooks
+The notebooks in `Data/source` contain the exploratory detection logic used in the experiments:
+
+- `detectionCamDetectionAlgorithm1.ipynb`: baseline detection-mode analysis
+- `detectionCamDetectionAlgorithm2.ipynb`: channel-aware or filtered detection-mode analysis
+- `streamingCamDetectionAlgorithm1.ipynb`: streaming-mode analysis
+
+Open them with Jupyter and update the dataset paths inside the notebook cells as needed.
+
+## Notes About the Data
+- `Data/rawData/DetectionMode` contains the checked-in raw capture folders grouped by device name.
+- `Data/processedData` contains generated CSV exports used by the notebooks and validation scripts.
+- Some scripts can also be used with additional captures that are not checked into the repo, as long as they follow the same capture or CSV structure.
 
 ## Dependencies
-clone the repo
-create a virtual environment: 
-python -m venv "Your/Virtual/Environment"
+The current Python dependencies are listed in `requirements.txt`:
 
-activate your environemnt
-
-install dependencies:
-pip install -r requirements.txt
-
-Install jupyter notebook or whatever notebook
-
-## Create a test video
-cd createTestVideo
-
-modify the 'video_segments' in generateRegularVideo.py to create a test action video. 
-
-python generateRegularVideo.py
-
-## Data Explaination and Algorithms Tryout
-
-### rawData
-raw data contains pkts collected from vpn method and wifi sniffing method
-
-### data validation
-The router we connected our devices to is encrpyted with WPA2. We use wifi ssid and pw to decode the pkts collected by wifi sniffing method. Then we compare the pkts collected between sniffing method and vpn method to verify there are not a lot of miss pkts by wifi sniffing.
-
-cd Data/dataValidation
-
-modify the settings in ComparePktsCollection.py(e.g. file path, retransmission counts...)
-
-python ComparePktsCollection.py
-
-### Split raw Sniffing packts by unique MAC address
-
-cd Data/source
-
-modify the settings in split_pcapng.py(e.g. pcap path, output folder name)
-
-python split_pcapng.py
-
-### Detection and analysis algorithms
-
-cd Data/source
-
-all the algorithm and analysis methods are here
+- `scapy`
+- `pandas`
+- `statsmodels`
+- `numpy`
+- `scipy`
+- `matplotlib`
+- `opencv-python`

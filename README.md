@@ -1,7 +1,7 @@
 # Hidden Devices Detection
 
 ## Overview
-This repository contains experiments for detecting hidden or suspicious devices from network traffic. The project combines:
+This repository uses partial our experiments to illustrate our two algorithms(ClfSeq and ClfSpike) applied in different scenarios and devices. The project combines:
 
 - raw packet captures collected from different devices and scenarios
 - processed per-device CSV exports
@@ -25,9 +25,11 @@ Hidden-Devices-Detection/
 |   `-- source/
 |       |-- split_pcapng.py
 |       |-- split_pcapng_withfilter.py
-|       |-- detectionCamDetectionAlgorithm1.ipynb
-|       |-- detectionCamDetectionAlgorithm2.ipynb
-|       `-- streamingCamDetectionAlgorithm1.ipynb
+|       |-- ClfSeq.ipynb
+|       |-- ClfSpike.ipynb
+|       |-- ClfSeq(Streaming).ipynb
+|       |-- RealUnseenCamUnseenEnvClfSeq.ipynb
+|       `-- RealUnseenCamUnseenEnvClfSpike.ipynb
 |-- createTestVideo/
 |   |-- rawVideos/
 |   `-- generateRegularVideo.py
@@ -60,7 +62,7 @@ python createTestVideo/generateRegularVideo.py --preset 118s --output createTest
 
 Available presets include `34s`, `76s`, `100s`, `118s`, `244s`, and `300s`.
 
-### 2. Split a Capture into Per-MAC CSV Files
+### 2. Split a Capture into Per-MAC CSV Files(already done, just for reference)
 Use the scripts in `Data/source` to convert a `.pcap` or `.pcapng` file into one CSV per MAC address.
 
 Unfiltered export:
@@ -76,7 +78,7 @@ python Data/source/split_pcapng.py Data/rawData/DetectionMode/smoke/SmokeSniffin
 python Data/source/split_pcapng_withfilter.py Data/rawData/DetectionMode/smoke/SmokeSniffing118.pcapng --output-folder Data/processedData/detection_csvs_withfilter/smoke_118
 ```
 
-### 3. Validate Wi-Fi Sniffing Against VPN-Decoded Traffic
+### 3. Validate Wi-Fi Sniffing Against VPN-Decoded Traffic(already done, just for reference)
 `Data/dataValidation/ComparePktsCollection.py` compares protocol counts between two CSV exports and visualizes the difference. This is useful for checking whether Wi-Fi sniffing missed a meaningful number of packets after WPA2 decoding.
 
 Example:
@@ -94,14 +96,16 @@ python Data/dataValidation/ComparePktsCollection.py path/to/VpnDecoded.csv path/
 ### 4. Run the Analysis Notebooks
 The notebooks in `Data/source` contain the exploratory detection logic used in the experiments:
 
-- `detectionCamDetectionAlgorithm1.ipynb`: baseline detection-mode analysis
-- `detectionCamDetectionAlgorithm2.ipynb`: channel-aware or filtered detection-mode analysis
-- `streamingCamDetectionAlgorithm1.ipynb`: streaming-mode analysis
+- `ClfSeq.ipynb`: sequence-based hidden-device detection analysis
+- `ClfSpike.ipynb`: spike-based hidden-device detection analysis
+- `ClfSeq(Streaming).ipynb`: sequence-based streaming-mode analysis
+- `RealUnseenCamUnseenEnvClfSeq.ipynb`: sequence-based algorithm evaluated on unseen cameras in an unseen environment
+- `RealUnseenCamUnseenEnvClfSpike.ipynb`: spike-based algorithm evaluated on unseen cameras in an unseen environment
 
 Open them with Jupyter and update the dataset paths inside the notebook cells as needed.
 
 ## Notes About the Data
-- `Data/rawData/DetectionMode` contains the checked-in raw capture folders grouped by device name.
+- `Data/rawData/DetectionMode` contains the partial raw capture folders grouped by device name.
 - `Data/processedData` contains generated CSV exports used by the notebooks and validation scripts.
 - Some scripts can also be used with additional captures that are not checked into the repo, as long as they follow the same capture or CSV structure.
 

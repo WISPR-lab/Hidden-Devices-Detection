@@ -1,7 +1,7 @@
 # Hidden Devices Detection
 
 ## Overview
-This repository uses partial our experiments to illustrate our two algorithms(ClfSeq and ClfSpike) applied in different scenarios and devices. The project combines:
+This repository presents a subset of our experiments to illustrate how our two algorithms, ClfPhase and ClfSpike, apply to different scenarios and devices. The project combines:
 
 - raw packet captures collected from different devices and scenarios
 - processed per-device CSV exports
@@ -13,6 +13,8 @@ The repo is closer to a research workspace than a packaged library, so most work
 ## Repository Layout
 ```text
 Hidden-Devices-Detection/
+|-- Baselines/SnoopDog/           # Offline timeout-estimation adaptation and compact inputs
+|-- ChannelHopping/              # Trace-based emulation and live pilot analysis
 |-- Data/
 |   |-- rawData/
 |   |   `-- DetectionMode/          # Raw pcapng captures grouped by device
@@ -25,10 +27,10 @@ Hidden-Devices-Detection/
 |   `-- source/
 |       |-- split_pcapng.py
 |       |-- split_pcapng_withfilter.py
-|       |-- ClfSeq.ipynb
+|       |-- ClfPhase.ipynb
 |       |-- ClfSpike.ipynb
-|       |-- ClfSeq(Streaming).ipynb
-|       |-- RealUnseenCamUnseenEnvClfSeq.ipynb
+|       |-- ClfPhase(Streaming).ipynb
+|       |-- RealUnseenCamUnseenEnvClfPhase.ipynb
 |       `-- RealUnseenCamUnseenEnvClfSpike.ipynb
 |-- createTestVideo/
 |   |-- rawVideos/
@@ -51,6 +53,9 @@ pip install -r requirements.txt
 If you want to run the notebooks, also install either `notebook` or `jupyterlab`.
 
 ## Main Workflows
+- **SnoopDog baseline:** `python Baselines/SnoopDog/run.py` reproduces the 14-camera and environmental-interface comparison.
+- **Channel hopping:** `python ChannelHopping/emulate.py` runs the Fig. 22 grid; `python ChannelHopping/run.py` recomputes the live-pilot yields. See its README for observed results and mismatches.
+
 ### 1. Generate a Test Video
 `createTestVideo/generateRegularVideo.py` builds a synthetic video by alternating an 8-second action clip and a 1-second no-action clip.
 
@@ -96,10 +101,10 @@ python Data/dataValidation/ComparePktsCollection.py path/to/VpnDecoded.csv path/
 ### 4. Run the Analysis Notebooks
 The notebooks in `Data/source` contain the exploratory detection logic used in the experiments:
 
-- `ClfSeq.ipynb`: sequence-based hidden-device detection analysis
+- `ClfPhase.ipynb`: sequence-based hidden-device detection analysis
 - `ClfSpike.ipynb`: spike-based hidden-device detection analysis
-- `ClfSeq(Streaming).ipynb`: sequence-based streaming-mode analysis
-- `RealUnseenCamUnseenEnvClfSeq.ipynb`: sequence-based algorithm evaluated on unseen cameras in an unseen environment
+- `ClfPhase(Streaming).ipynb`: sequence-based streaming-mode analysis
+- `RealUnseenCamUnseenEnvClfPhase.ipynb`: sequence-based algorithm evaluated on unseen cameras in an unseen environment
 - `RealUnseenCamUnseenEnvClfSpike.ipynb`: spike-based algorithm evaluated on unseen cameras in an unseen environment
 
 Open them with Jupyter and update the dataset paths inside the notebook cells as needed.
@@ -119,3 +124,11 @@ The current Python dependencies are listed in `requirements.txt`:
 - `scipy`
 - `matplotlib`
 - `opencv-python`
+
+## Release Information
+After acceptance, we will add the public repository and dataset links, a permanent archive (DOI), and author and contact information.
+
+- Public repository: <added after acceptance>
+- Dataset: <added after acceptance>
+- Permanent archive (DOI): <added after acceptance>
+- Author and contact information: <added after acceptance>

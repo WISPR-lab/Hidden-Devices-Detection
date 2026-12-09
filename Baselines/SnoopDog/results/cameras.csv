@@ -1,0 +1,15 @@
+recording,mac,role,is_target,final_decision,original_decision,reason,extraction_status,admitted_packets,candidate_events,eligible_events,T_seed,T_expand,t1,t2,t3,tau,next_interval,observation_time_required
+3mp,a0:43:23:ca:e7:35,station,True,Not Monitoring,Insufficient observation,unknown_capture_coverage_before_required_time,ok,87,24,23,58.6,0.0,1.0,41.0,,,,41.0
+blink,b0:8b:a8:aa:0e:cc,station,True,Not Monitoring,Not Monitoring,recurrence_missing,ok,163,69,68,42.0,0.0,4.0,9.0,23.0,5.0,14.0,16.0
+bvvy,c8:47:8c:28:75:84,station,True,Not Monitoring,Not Monitoring,recurrence_mismatch,ok,54,45,43,42.6,0.0,1.0,7.0,10.0,6.0,3.0,10.0
+clock,98:03:cf:8e:85:c9,station,True,Monitoring,Monitoring,recurrence_pass,ok,1002,5,5,3995.4,694.2310461035231,5.0,128.0,253.0,123.0,125.0,253.0
+flatsquare,18:ef:3a:85:c5:0e,station,True,Not Monitoring,Insufficient observation,unknown_capture_coverage_before_required_time,ok,987,17,17,10397.900000000001,470.6441763268639,6.0,43.0,,,,43.0
+geeni,48:a4:fd:38:e6:23,station,True,Not Monitoring,Insufficient observation,unknown_capture_coverage_before_required_time,ok,791,10,9,7068.6,875.4849949084154,6.0,67.0,129.0,61.0,62.0,129.0
+nanny,f0:a8:82:a7:ad:7a,station,True,Monitoring,Monitoring,recurrence_pass,ok,864,15,15,4158.400000000001,1073.346440925178,12.0,42.0,72.0,30.0,30.0,72.0
+nest,64:16:66:86:d6:f0,station,True,Not Monitoring,Unavailable extraction,baseline_unavailable,baseline_unavailable,36504,0,0,17276.600000000002,,,,,,,
+plug,c8:8a:d8:93:06:53,station,True,Not Monitoring,Insufficient observation,unknown_capture_coverage_before_required_time,ok,163,28,28,116.10000000000001,55.040964694165076,3.0,18.0,48.0,15.0,30.0,35.0
+smartsecurity,78:22:88:45:83:c9,station,True,Monitoring,Monitoring,recurrence_pass,ok,1522,15,15,18319.5,1997.0208804056876,9.0,13.0,17.0,4.0,4.0,17.0
+smoke,c8:8a:d8:60:7c:ee,station,True,Not Monitoring,Not Monitoring,recurrence_missing,ok,161,32,30,139.20000000000002,44.53210175030142,3.0,24.0,54.0,21.0,30.0,47.1
+square,c8:47:8c:4b:24:d9,station,True,Not Monitoring,Not Monitoring,recurrence_missing,ok,46,42,42,21.8,0.0,3.0,8.0,16.0,5.0,8.0,15.0
+tuya,14:5d:34:47:bf:c0,station,True,Not Monitoring,Insufficient observation,unknown_capture_coverage_before_required_time,ok,223,1,1,1375.8000000000002,449.5926189287527,1.0,,,,,301.0
+wyze,2c:aa:8e:e2:3d:cb,station,True,Not Monitoring,Insufficient observation,unknown_capture_coverage_before_required_time,ok,697,2,2,5008.200000000001,806.2792418752612,3.0,303.0,,,,303.0

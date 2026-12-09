@@ -1,0 +1,157 @@
+channels,dwell_ms,classifier,camera,status,detected,reason,intervals_used,missing_interval,initial_input
+3,10,ClfPhase,Geeni,Monitoring,1,detector_rule,34;76,,Data/processedData/detection_csvs/geeni_34_2.08/48a4fd38e623.csv
+3,10,ClfPhase,Nest,Monitoring,1,detector_rule,34,,Data/processedData/detection_csvs/nest_34_1.73/64166686d6f0.csv
+3,10,ClfPhase,Wyze,Not Monitoring,0,detector_rule,34;118;370,,Data/processedData/detection_csvs/wyze_34_1.97/2caa8ee23dcb.csv
+3,10,ClfPhase,Smoke,Not Monitoring,0,missing_followup_folder_legacy_rule,34;118,370,Data/processedData/detection_csvs/smoke_34_3.85/c88ad8607cee.csv
+3,10,ClfPhase,Smart Security,Monitoring,1,detector_rule,34;118;244,,Data/processedData/detection_csvs/smartsecurity_34_1.36/7822884583c9.csv
+3,10,ClfPhase,Nanny,Not Monitoring,0,missing_followup_folder_legacy_rule,34;76,244,Data/processedData/detection_csvs/nanny_34_4.84/f0a882a7ad7a.csv
+3,10,ClfPhase,Blink,Not Monitoring,0,missing_followup_folder_legacy_rule,34;118,370,Data/processedData/detection_csvs/blink_34_1.22/b08ba8aa0ecc.csv
+3,10,ClfPhase,BVVY,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/bvvy_34_3.23/c8478c287584.csv
+3,10,ClfPhase,HDQ,Monitoring,1,detector_rule,34;118,,Data/processedData/detection_csvs/hdq_34_1.36/021234dfcfad.csv
+3,10,ClfPhase,Plug,Not Monitoring,0,detector_rule,34;118;370,,Data/processedData/detection_csvs/plug_34_1.23/c88ad8930653.csv
+3,10,ClfPhase,Clock,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/clock_34_3.31/9803cf8e85c9.csv
+3,10,ClfPhase,Tuya,Monitoring,1,detector_rule,34,,Data/processedData/detection_csvs/tuya_34_1.32/145d3447bfc0.csv
+3,10,ClfPhase,Flat Square,Not Monitoring,0,missing_followup_folder_legacy_rule,34;118,370,Data/processedData/detection_csvs/flatsquare_34_1.39/18ef3a85c50e.csv
+3,10,ClfSpike,Geeni,Monitoring,1,detector_rule,34;76;118;244;370,,Data/processedData/detection_csvs_withfilter/geeni_34_2.08/48a4fd38e623.csv
+3,10,ClfSpike,Nest,Monitoring,1,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/nest_34_1.73/64166686d6f0.csv
+3,10,ClfSpike,Wyze,Not Monitoring,0,detector_rule,34;118;244;370,,Data/processedData/detection_csvs_withfilter/wyze_34_1.97/2caa8ee23dcb.csv
+3,10,ClfSpike,Smoke,Not Monitoring,0,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/smoke_34_3.85/c88ad8607cee.csv
+3,10,ClfSpike,Smart Security,Not Monitoring,0,detector_rule,34;76;118;244;370,,Data/processedData/detection_csvs_withfilter/smartsecurity_34_1.36/7822884583c9.csv
+3,10,ClfSpike,Nanny,Monitoring,1,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/nanny_34_4.84/f0a882a7ad7a.csv
+3,10,ClfSpike,Blink,Monitoring,1,detector_rule,34;118,,Data/processedData/detection_csvs_withfilter/blink_34_1.22/b08ba8aa0ecc.csv
+3,10,ClfSpike,BVVY,Not Monitoring,0,detector_rule,34;118,,Data/processedData/detection_csvs_withfilter/bvvy_34_3.23/c8478c287584.csv
+3,10,ClfSpike,HDQ,Monitoring,1,detector_rule,34;118;370,,Data/processedData/detection_csvs_withfilter/hdq_34_5.68/021234dfcfad.csv
+3,10,ClfSpike,Plug,Monitoring,1,detector_rule,34;76;118;370,,Data/processedData/detection_csvs_withfilter/plug_34_1.23/c88ad8930653.csv
+3,10,ClfSpike,Clock,Not Monitoring,0,detector_rule,34;76;118;370,,Data/processedData/detection_csvs_withfilter/clock_34_4.31/9803cf8e85c9.csv
+3,10,ClfSpike,Tuya,Monitoring,1,detector_rule,34;118;370,,Data/processedData/detection_csvs_withfilter/tuya_34_1.32/145d3447bfc0.csv
+3,10,ClfSpike,Flat Square,Not Monitoring,0,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/flatsquare_34_1.39/18ef3a85c50e.csv
+3,50,ClfPhase,Geeni,Not Monitoring,0,missing_followup_folder_legacy_rule,34;76,160,Data/processedData/detection_csvs/geeni_34_2.08/48a4fd38e623.csv
+3,50,ClfPhase,Nest,Not Monitoring,0,missing_followup_folder_legacy_rule,34,118,Data/processedData/detection_csvs/nest_34_1.73/64166686d6f0.csv
+3,50,ClfPhase,Wyze,Monitoring,1,detector_rule,34;118;370,,Data/processedData/detection_csvs/wyze_34_1.97/2caa8ee23dcb.csv
+3,50,ClfPhase,Smoke,Not Monitoring,0,missing_followup_folder_legacy_rule,34;76,244,Data/processedData/detection_csvs/smoke_34_3.85/c88ad8607cee.csv
+3,50,ClfPhase,Smart Security,Monitoring,1,detector_rule,34;118;244,,Data/processedData/detection_csvs/smartsecurity_34_1.36/7822884583c9.csv
+3,50,ClfPhase,Nanny,Not Monitoring,0,missing_followup_folder_legacy_rule,34;76,160,Data/processedData/detection_csvs/nanny_34_4.84/f0a882a7ad7a.csv
+3,50,ClfPhase,Blink,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/blink_34_1.22/b08ba8aa0ecc.csv
+3,50,ClfPhase,BVVY,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/bvvy_34_3.23/c8478c287584.csv
+3,50,ClfPhase,HDQ,Monitoring,1,detector_rule,34;118,,Data/processedData/detection_csvs/hdq_34_1.36/021234dfcfad.csv
+3,50,ClfPhase,Plug,Not Monitoring,0,missing_followup_folder_legacy_rule,34;76,244,Data/processedData/detection_csvs/plug_34_1.23/c88ad8930653.csv
+3,50,ClfPhase,Clock,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/clock_34_3.31/9803cf8e85c9.csv
+3,50,ClfPhase,Tuya,Monitoring,1,detector_rule,34;118;370,,Data/processedData/detection_csvs/tuya_34_1.32/145d3447bfc0.csv
+3,50,ClfPhase,Flat Square,Monitoring,1,detector_rule,34;118,,Data/processedData/detection_csvs/flatsquare_34_1.39/18ef3a85c50e.csv
+3,50,ClfSpike,Geeni,Monitoring,1,detector_rule,34;76;118;244;370,,Data/processedData/detection_csvs_withfilter/geeni_34_2.08/48a4fd38e623.csv
+3,50,ClfSpike,Nest,Monitoring,1,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/nest_34_1.73/64166686d6f0.csv
+3,50,ClfSpike,Wyze,Not Monitoring,0,detector_rule,34;118;244;370,,Data/processedData/detection_csvs_withfilter/wyze_34_1.97/2caa8ee23dcb.csv
+3,50,ClfSpike,Smoke,Not Monitoring,0,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/smoke_34_3.85/c88ad8607cee.csv
+3,50,ClfSpike,Smart Security,Not Monitoring,0,detector_rule,34;76;118;244;370,,Data/processedData/detection_csvs_withfilter/smartsecurity_34_1.36/7822884583c9.csv
+3,50,ClfSpike,Nanny,Not Monitoring,0,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/nanny_34_4.84/f0a882a7ad7a.csv
+3,50,ClfSpike,Blink,Not Monitoring,0,detector_rule,34;118,,Data/processedData/detection_csvs_withfilter/blink_34_1.22/b08ba8aa0ecc.csv
+3,50,ClfSpike,BVVY,Not Monitoring,0,detector_rule,34;118,,Data/processedData/detection_csvs_withfilter/bvvy_34_3.23/c8478c287584.csv
+3,50,ClfSpike,HDQ,Monitoring,1,detector_rule,34;118;370,,Data/processedData/detection_csvs_withfilter/hdq_34_5.68/021234dfcfad.csv
+3,50,ClfSpike,Plug,Monitoring,1,detector_rule,34;76;118;370,,Data/processedData/detection_csvs_withfilter/plug_34_1.23/c88ad8930653.csv
+3,50,ClfSpike,Clock,Not Monitoring,0,detector_rule,34;76;118;370,,Data/processedData/detection_csvs_withfilter/clock_34_4.31/9803cf8e85c9.csv
+3,50,ClfSpike,Tuya,Monitoring,1,detector_rule,34;118;370,,Data/processedData/detection_csvs_withfilter/tuya_34_1.32/145d3447bfc0.csv
+3,50,ClfSpike,Flat Square,Monitoring,1,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/flatsquare_34_1.39/18ef3a85c50e.csv
+6,10,ClfPhase,Geeni,Monitoring,1,detector_rule,34;76;244,,Data/processedData/detection_csvs/geeni_34_2.08/48a4fd38e623.csv
+6,10,ClfPhase,Nest,Monitoring,1,detector_rule,34,,Data/processedData/detection_csvs/nest_34_1.73/64166686d6f0.csv
+6,10,ClfPhase,Wyze,Monitoring,1,detector_rule,34;118;370,,Data/processedData/detection_csvs/wyze_34_1.97/2caa8ee23dcb.csv
+6,10,ClfPhase,Smoke,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/smoke_34_3.85/c88ad8607cee.csv
+6,10,ClfPhase,Smart Security,Monitoring,1,detector_rule,34;118;244,,Data/processedData/detection_csvs/smartsecurity_34_1.36/7822884583c9.csv
+6,10,ClfPhase,Nanny,Monitoring,1,detector_rule,34;118,,Data/processedData/detection_csvs/nanny_34_4.84/f0a882a7ad7a.csv
+6,10,ClfPhase,Blink,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/blink_34_1.22/b08ba8aa0ecc.csv
+6,10,ClfPhase,BVVY,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/bvvy_34_3.23/c8478c287584.csv
+6,10,ClfPhase,HDQ,Monitoring,1,detector_rule,34;118,,Data/processedData/detection_csvs/hdq_34_1.36/021234dfcfad.csv
+6,10,ClfPhase,Plug,Not Monitoring,0,detector_rule,34;118;370,,Data/processedData/detection_csvs/plug_34_1.23/c88ad8930653.csv
+6,10,ClfPhase,Clock,Not Monitoring,0,detector_rule,34;118;370,,Data/processedData/detection_csvs/clock_34_3.31/9803cf8e85c9.csv
+6,10,ClfPhase,Tuya,Monitoring,1,detector_rule,34,,Data/processedData/detection_csvs/tuya_34_1.32/145d3447bfc0.csv
+6,10,ClfPhase,Flat Square,Not Monitoring,0,missing_followup_folder_legacy_rule,34;118,370,Data/processedData/detection_csvs/flatsquare_34_1.39/18ef3a85c50e.csv
+6,10,ClfSpike,Geeni,Monitoring,1,detector_rule,34;76;118;244;370,,Data/processedData/detection_csvs_withfilter/geeni_34_2.08/48a4fd38e623.csv
+6,10,ClfSpike,Nest,Monitoring,1,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/nest_34_1.73/64166686d6f0.csv
+6,10,ClfSpike,Wyze,Not Monitoring,0,detector_rule,34;118;244;370,,Data/processedData/detection_csvs_withfilter/wyze_34_1.97/2caa8ee23dcb.csv
+6,10,ClfSpike,Smoke,Not Monitoring,0,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/smoke_34_3.85/c88ad8607cee.csv
+6,10,ClfSpike,Smart Security,Not Monitoring,0,detector_rule,34;76;118;244;370,,Data/processedData/detection_csvs_withfilter/smartsecurity_34_1.36/7822884583c9.csv
+6,10,ClfSpike,Nanny,Not Monitoring,0,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/nanny_34_4.84/f0a882a7ad7a.csv
+6,10,ClfSpike,Blink,Not Monitoring,0,detector_rule,34;118,,Data/processedData/detection_csvs_withfilter/blink_34_1.22/b08ba8aa0ecc.csv
+6,10,ClfSpike,BVVY,Not Monitoring,0,detector_rule,34;118,,Data/processedData/detection_csvs_withfilter/bvvy_34_3.23/c8478c287584.csv
+6,10,ClfSpike,HDQ,Monitoring,1,detector_rule,34;118;370,,Data/processedData/detection_csvs_withfilter/hdq_34_5.68/021234dfcfad.csv
+6,10,ClfSpike,Plug,Not Monitoring,0,detector_rule,34;76;118;370,,Data/processedData/detection_csvs_withfilter/plug_34_1.23/c88ad8930653.csv
+6,10,ClfSpike,Clock,Not Monitoring,0,detector_rule,34;76;118;370,,Data/processedData/detection_csvs_withfilter/clock_34_4.31/9803cf8e85c9.csv
+6,10,ClfSpike,Tuya,Monitoring,1,detector_rule,34;118;370,,Data/processedData/detection_csvs_withfilter/tuya_34_1.32/145d3447bfc0.csv
+6,10,ClfSpike,Flat Square,Not Monitoring,0,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/flatsquare_34_1.39/18ef3a85c50e.csv
+6,50,ClfPhase,Geeni,Monitoring,1,detector_rule,34;76,,Data/processedData/detection_csvs/geeni_34_2.08/48a4fd38e623.csv
+6,50,ClfPhase,Nest,Not Monitoring,0,missing_followup_folder_legacy_rule,34,118,Data/processedData/detection_csvs/nest_34_1.73/64166686d6f0.csv
+6,50,ClfPhase,Wyze,Not Monitoring,0,detector_rule,34;118;370,,Data/processedData/detection_csvs/wyze_34_1.97/2caa8ee23dcb.csv
+6,50,ClfPhase,Smoke,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/smoke_34_3.85/c88ad8607cee.csv
+6,50,ClfPhase,Smart Security,Not Monitoring,0,detector_rule,34;118;370,,Data/processedData/detection_csvs/smartsecurity_34_1.36/7822884583c9.csv
+6,50,ClfPhase,Nanny,Not Monitoring,0,missing_followup_folder_legacy_rule,34;118,370,Data/processedData/detection_csvs/nanny_34_4.84/f0a882a7ad7a.csv
+6,50,ClfPhase,Blink,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/blink_34_1.22/b08ba8aa0ecc.csv
+6,50,ClfPhase,BVVY,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/bvvy_34_3.23/c8478c287584.csv
+6,50,ClfPhase,HDQ,Not Monitoring,0,detector_rule,34;118;370,,Data/processedData/detection_csvs/hdq_34_1.36/021234dfcfad.csv
+6,50,ClfPhase,Plug,Not Monitoring,0,detector_rule,34;118;370,,Data/processedData/detection_csvs/plug_34_1.23/c88ad8930653.csv
+6,50,ClfPhase,Clock,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/clock_34_3.31/9803cf8e85c9.csv
+6,50,ClfPhase,Tuya,Monitoring,1,detector_rule,34;118;370,,Data/processedData/detection_csvs/tuya_34_1.32/145d3447bfc0.csv
+6,50,ClfPhase,Flat Square,Not Monitoring,0,missing_followup_folder_legacy_rule,34;118,370,Data/processedData/detection_csvs/flatsquare_34_1.39/18ef3a85c50e.csv
+6,50,ClfSpike,Geeni,Monitoring,1,detector_rule,34;76;118;244;370,,Data/processedData/detection_csvs_withfilter/geeni_34_2.08/48a4fd38e623.csv
+6,50,ClfSpike,Nest,Monitoring,1,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/nest_34_1.73/64166686d6f0.csv
+6,50,ClfSpike,Wyze,Not Monitoring,0,detector_rule,34;118;244;370,,Data/processedData/detection_csvs_withfilter/wyze_34_1.97/2caa8ee23dcb.csv
+6,50,ClfSpike,Smoke,Not Monitoring,0,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/smoke_34_3.85/c88ad8607cee.csv
+6,50,ClfSpike,Smart Security,Not Monitoring,0,detector_rule,34;76;118;244;370,,Data/processedData/detection_csvs_withfilter/smartsecurity_34_1.36/7822884583c9.csv
+6,50,ClfSpike,Nanny,Not Monitoring,0,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/nanny_34_4.84/f0a882a7ad7a.csv
+6,50,ClfSpike,Blink,Not Monitoring,0,detector_rule,34;118,,Data/processedData/detection_csvs_withfilter/blink_34_1.22/b08ba8aa0ecc.csv
+6,50,ClfSpike,BVVY,Not Monitoring,0,detector_rule,34;118,,Data/processedData/detection_csvs_withfilter/bvvy_34_3.23/c8478c287584.csv
+6,50,ClfSpike,HDQ,Not Monitoring,0,detector_rule,34;118;370,,Data/processedData/detection_csvs_withfilter/hdq_34_5.68/021234dfcfad.csv
+6,50,ClfSpike,Plug,Monitoring,1,detector_rule,34;76;118;370,,Data/processedData/detection_csvs_withfilter/plug_34_1.23/c88ad8930653.csv
+6,50,ClfSpike,Clock,Not Monitoring,0,detector_rule,34;76;118;370,,Data/processedData/detection_csvs_withfilter/clock_34_4.31/9803cf8e85c9.csv
+6,50,ClfSpike,Tuya,Not Monitoring,0,detector_rule,34;118;370,,Data/processedData/detection_csvs_withfilter/tuya_34_1.32/145d3447bfc0.csv
+6,50,ClfSpike,Flat Square,Monitoring,1,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/flatsquare_34_1.39/18ef3a85c50e.csv
+11,10,ClfPhase,Geeni,Not Monitoring,0,missing_followup_folder_legacy_rule,34;76,160,Data/processedData/detection_csvs/geeni_34_2.08/48a4fd38e623.csv
+11,10,ClfPhase,Nest,Not Monitoring,0,missing_followup_folder_legacy_rule,34,118,Data/processedData/detection_csvs/nest_34_1.73/64166686d6f0.csv
+11,10,ClfPhase,Wyze,Not Monitoring,0,detector_rule,34;118,,Data/processedData/detection_csvs/wyze_34_1.97/2caa8ee23dcb.csv
+11,10,ClfPhase,Smoke,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/smoke_34_3.85/c88ad8607cee.csv
+11,10,ClfPhase,Smart Security,Not Monitoring,0,detector_rule,34;118;244,,Data/processedData/detection_csvs/smartsecurity_34_1.36/7822884583c9.csv
+11,10,ClfPhase,Nanny,Not Monitoring,0,missing_followup_folder_legacy_rule,34;118,370,Data/processedData/detection_csvs/nanny_34_4.84/f0a882a7ad7a.csv
+11,10,ClfPhase,Blink,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/blink_34_1.22/b08ba8aa0ecc.csv
+11,10,ClfPhase,BVVY,Not Monitoring,0,missing_followup_folder_legacy_rule,34;118,370,Data/processedData/detection_csvs/bvvy_34_3.23/c8478c287584.csv
+11,10,ClfPhase,HDQ,Not Monitoring,0,detector_rule,34;118;370,,Data/processedData/detection_csvs/hdq_34_1.36/021234dfcfad.csv
+11,10,ClfPhase,Plug,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/plug_34_1.23/c88ad8930653.csv
+11,10,ClfPhase,Clock,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/clock_34_3.31/9803cf8e85c9.csv
+11,10,ClfPhase,Tuya,Not Monitoring,0,missing_followup_folder_legacy_rule,34,76,Data/processedData/detection_csvs/tuya_34_1.32/145d3447bfc0.csv
+11,10,ClfPhase,Flat Square,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/flatsquare_34_1.39/18ef3a85c50e.csv
+11,10,ClfSpike,Geeni,Monitoring,1,detector_rule,34;76;118;244;370,,Data/processedData/detection_csvs_withfilter/geeni_34_2.08/48a4fd38e623.csv
+11,10,ClfSpike,Nest,Monitoring,1,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/nest_34_1.73/64166686d6f0.csv
+11,10,ClfSpike,Wyze,Not Monitoring,0,detector_rule,34;118;244;370,,Data/processedData/detection_csvs_withfilter/wyze_34_1.97/2caa8ee23dcb.csv
+11,10,ClfSpike,Smoke,Not Monitoring,0,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/smoke_34_3.85/c88ad8607cee.csv
+11,10,ClfSpike,Smart Security,Not Monitoring,0,detector_rule,34;76;118;244;370,,Data/processedData/detection_csvs_withfilter/smartsecurity_34_1.36/7822884583c9.csv
+11,10,ClfSpike,Nanny,Not Monitoring,0,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/nanny_34_4.84/f0a882a7ad7a.csv
+11,10,ClfSpike,Blink,Not Monitoring,0,detector_rule,34;118,,Data/processedData/detection_csvs_withfilter/blink_34_1.22/b08ba8aa0ecc.csv
+11,10,ClfSpike,BVVY,Not Monitoring,0,detector_rule,34;118,,Data/processedData/detection_csvs_withfilter/bvvy_34_3.23/c8478c287584.csv
+11,10,ClfSpike,HDQ,Monitoring,1,detector_rule,34;118;370,,Data/processedData/detection_csvs_withfilter/hdq_34_5.68/021234dfcfad.csv
+11,10,ClfSpike,Plug,Not Monitoring,0,detector_rule,34;76;118;370,,Data/processedData/detection_csvs_withfilter/plug_34_1.23/c88ad8930653.csv
+11,10,ClfSpike,Clock,Not Monitoring,0,detector_rule,34;76;118;370,,Data/processedData/detection_csvs_withfilter/clock_34_4.31/9803cf8e85c9.csv
+11,10,ClfSpike,Tuya,Monitoring,1,detector_rule,34;118;370,,Data/processedData/detection_csvs_withfilter/tuya_34_1.32/145d3447bfc0.csv
+11,10,ClfSpike,Flat Square,Monitoring,1,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/flatsquare_34_1.39/18ef3a85c50e.csv
+11,50,ClfPhase,Geeni,Not Monitoring,0,detector_rule,34;118,,Data/processedData/detection_csvs/geeni_34_2.08/48a4fd38e623.csv
+11,50,ClfPhase,Nest,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/nest_34_1.73/64166686d6f0.csv
+11,50,ClfPhase,Wyze,Not Monitoring,0,detector_rule,34;118;370,,Data/processedData/detection_csvs/wyze_34_1.97/2caa8ee23dcb.csv
+11,50,ClfPhase,Smoke,Not Monitoring,0,missing_followup_folder_legacy_rule,34;118,370,Data/processedData/detection_csvs/smoke_34_3.85/c88ad8607cee.csv
+11,50,ClfPhase,Smart Security,Not Monitoring,0,detector_rule,34;118;370,,Data/processedData/detection_csvs/smartsecurity_34_1.36/7822884583c9.csv
+11,50,ClfPhase,Nanny,Not Monitoring,0,missing_followup_folder_legacy_rule,34;118,244,Data/processedData/detection_csvs/nanny_34_4.84/f0a882a7ad7a.csv
+11,50,ClfPhase,Blink,Not Monitoring,0,detector_rule,34;118,,Data/processedData/detection_csvs/blink_34_1.22/b08ba8aa0ecc.csv
+11,50,ClfPhase,BVVY,Not Monitoring,0,detector_rule,34;118,,Data/processedData/detection_csvs/bvvy_34_3.23/c8478c287584.csv
+11,50,ClfPhase,HDQ,Not Monitoring,0,detector_rule,34;118;370,,Data/processedData/detection_csvs/hdq_34_1.36/021234dfcfad.csv
+11,50,ClfPhase,Plug,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/plug_34_1.23/c88ad8930653.csv
+11,50,ClfPhase,Clock,Not Monitoring,0,detector_rule,34,,Data/processedData/detection_csvs/clock_34_3.31/9803cf8e85c9.csv
+11,50,ClfPhase,Tuya,Monitoring,1,detector_rule,34,,Data/processedData/detection_csvs/tuya_34_1.32/145d3447bfc0.csv
+11,50,ClfPhase,Flat Square,Not Monitoring,0,missing_followup_folder_legacy_rule,34;118,370,Data/processedData/detection_csvs/flatsquare_34_1.39/18ef3a85c50e.csv
+11,50,ClfSpike,Geeni,Monitoring,1,detector_rule,34;76;118;244;370,,Data/processedData/detection_csvs_withfilter/geeni_34_2.08/48a4fd38e623.csv
+11,50,ClfSpike,Nest,Monitoring,1,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/nest_34_1.73/64166686d6f0.csv
+11,50,ClfSpike,Wyze,Not Monitoring,0,detector_rule,34;118;244;370,,Data/processedData/detection_csvs_withfilter/wyze_34_1.97/2caa8ee23dcb.csv
+11,50,ClfSpike,Smoke,Not Monitoring,0,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/smoke_34_3.85/c88ad8607cee.csv
+11,50,ClfSpike,Smart Security,Not Monitoring,0,detector_rule,34;76;118;244;370,,Data/processedData/detection_csvs_withfilter/smartsecurity_34_1.36/7822884583c9.csv
+11,50,ClfSpike,Nanny,Monitoring,1,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/nanny_34_4.84/f0a882a7ad7a.csv
+11,50,ClfSpike,Blink,Not Monitoring,0,detector_rule,34;118,,Data/processedData/detection_csvs_withfilter/blink_34_1.22/b08ba8aa0ecc.csv
+11,50,ClfSpike,BVVY,Not Monitoring,0,detector_rule,34;118,,Data/processedData/detection_csvs_withfilter/bvvy_34_3.23/c8478c287584.csv
+11,50,ClfSpike,HDQ,Not Monitoring,0,detector_rule,34;118;370,,Data/processedData/detection_csvs_withfilter/hdq_34_5.68/021234dfcfad.csv
+11,50,ClfSpike,Plug,Not Monitoring,0,detector_rule,34;76;118;370,,Data/processedData/detection_csvs_withfilter/plug_34_1.23/c88ad8930653.csv
+11,50,ClfSpike,Clock,Not Monitoring,0,detector_rule,34;76;118;370,,Data/processedData/detection_csvs_withfilter/clock_34_4.31/9803cf8e85c9.csv
+11,50,ClfSpike,Tuya,Not Monitoring,0,detector_rule,34;118;370,,Data/processedData/detection_csvs_withfilter/tuya_34_1.32/145d3447bfc0.csv
+11,50,ClfSpike,Flat Square,Not Monitoring,0,detector_rule,34;76;118,,Data/processedData/detection_csvs_withfilter/flatsquare_34_1.39/18ef3a85c50e.csv

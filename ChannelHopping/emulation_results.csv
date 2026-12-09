@@ -1,0 +1,13 @@
+channels,dwell_ms,classifier,detected,cameras,expected,difference,missing_followup
+3,10,ClfPhase,5,13,13,-8,4
+3,10,ClfSpike,7,13,7,0,0
+3,50,ClfPhase,5,13,13,-8,5
+3,50,ClfSpike,6,13,8,-2,0
+6,10,ClfPhase,7,13,7,0,1
+6,10,ClfSpike,4,13,4,0,0
+6,50,ClfPhase,2,13,13,-11,3
+6,50,ClfSpike,4,13,6,-2,0
+11,10,ClfPhase,0,13,3,-3,5
+11,10,ClfSpike,5,13,5,0,0
+11,50,ClfPhase,1,13,13,-12,3
+11,50,ClfSpike,3,13,7,-4,0

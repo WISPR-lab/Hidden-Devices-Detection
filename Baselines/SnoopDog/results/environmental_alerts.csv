@@ -1,0 +1,2 @@
+recording,mac,role,is_target,final_decision,original_decision,reason,extraction_status,admitted_packets,candidate_events,eligible_events,T_seed,T_expand,t1,t2,t3,tau,next_interval,observation_time_required
+nest,ae:69:75:ab:5a:22,station,False,Monitoring,Monitoring,recurrence_pass,ok,4,4,4,8.200000000000001,0.0,13.0,193.0,373.0,180.0,180.0,373.0

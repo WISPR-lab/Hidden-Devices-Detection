@@ -1,0 +1,18 @@
+{
+  "bin_seconds": 1.0,
+  "rho": 0.1,
+  "k": 3.0,
+  "merge_gap_seconds": 1.0,
+  "wait_seconds": 300.0,
+  "tolerance_fraction": 0.1,
+  "tolerance_floor_seconds": 2.0,
+  "continuous_motion": true,
+  "binary_policy": "Monitoring only for a supported recurrence pass; every other expected outcome is Not Monitoring. Execution errors remain errors.",
+  "expected": {
+    "cameras_monitoring": 3,
+    "cameras": 14,
+    "environmental_alerts": 1,
+    "unique_environmental_interfaces": 1973,
+    "unique_environmental_station_interfaces": 1341
+  }
+}

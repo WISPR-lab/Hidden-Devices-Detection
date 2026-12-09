@@ -1,0 +1,35 @@
+{
+  "actual": {
+    "cameras_monitoring": 3,
+    "cameras": 14,
+    "environmental_alerts": 1,
+    "unique_environmental_interfaces": 1973,
+    "unique_environmental_station_interfaces": 1341
+  },
+  "expected": {
+    "cameras_monitoring": 3,
+    "cameras": 14,
+    "environmental_alerts": 1,
+    "unique_environmental_interfaces": 1973,
+    "unique_environmental_station_interfaces": 1341
+  },
+  "matches_expected": true,
+  "environmental_interface_recording_rows": 2448,
+  "environmental_station_recording_rows": 1542,
+  "roles_interface_recording_rows": {
+    "station": 1556,
+    "unknown": 458,
+    "ap": 443,
+    "mixed_unsupported": 5
+  },
+  "original_outcomes": {
+    "Insufficient observation": 1005,
+    "Not evaluated": 906,
+    "Not Monitoring": 546,
+    "Monitoring": 4,
+    "Unavailable extraction": 1
+  },
+  "verified_nonmonitoring_denominator": 0,
+  "false_positive_rate": null,
+  "note": "Environmental alerts are unlabeled, not verified false positives. Interfaces are not necessarily physical devices."
+}
